@@ -28,7 +28,7 @@ func extractZip(zipPath string) (string, error) {
 	defer func(zipReader *zip.ReadCloser) {
 		err = zipReader.Close()
 		if err != nil {
-			log.Err(err).Msg("error whole closing zip reader")
+			log.Err(err).Msg("error while closing zip reader")
 		}
 	}(zipReader)
 
@@ -94,6 +94,6 @@ func extractZip(zipPath string) (string, error) {
 		}
 
 	}
-	log.Debug().Msgf("Successfully extracts zip folder to: %s", extractDir)
+	log.Debug().Msgf("Successfully extracted zip folder to: %s", extractDir)
 	return extractDir, nil
 }
