@@ -32,7 +32,7 @@ func extractTar(tarPath string) (string, error) {
 	defer func(gzr *gzip.Reader) {
 		err = gzr.Close()
 		if err != nil {
-			log.Warn().Msgf("error whole closing gzip reader, err: %+v", err)
+			log.Warn().Msgf("error while closing gzip reader, err: %+v", err)
 		}
 	}(gzr)
 
@@ -79,7 +79,7 @@ func extractTar(tarPath string) (string, error) {
 
 			regFileErr = f.Close()
 			if regFileErr != nil {
-				log.Warn().Msgf("error whole closing file %s, err: %+v", f.Name(), err)
+				log.Warn().Msgf("error while closing file %s, err: %+v", f.Name(), err)
 				return "", regFileErr
 			}
 		}
